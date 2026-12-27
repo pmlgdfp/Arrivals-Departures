@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" translate="no"><head><meta charset="utf-8"><title>Arrivals / Departures</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="mgr.css">
+<style>
+:root{--bg:#d9e2e2;--bar:#a9b6bd;--btn:#b9c5ca;--ink:#1e2a30;--dim:#54636b;--list:#b3cbcb;--sep:#dbe6e5;--hd:#3d56a0;--blue:#17257f;--scr:#93a4b4;--rh:1.72rem}
+main{flex:1;display:flex;min-height:0;gap:.35rem;padding:0 .3rem .3rem;background:#e6eceb}section{display:flex;flex-direction:column;min-width:0}#ar{flex:1}#dp{flex:1.86}.ttl{background:#e6eceb}
+#a1{flex:1.28}#a2{flex:1}#d1{flex:1}#d2{flex:.98}.tb{min-height:0;border-right-width:.75rem}
+body[data-v=ARR] #dp,body[data-v=DEP] #ar{display:none}body[data-v=OVER] main{opacity:1}
+</style></head><body>
+<div class="top" id="top"></div>
+<main><section id="ar"><div class="ttl">Arrivals</div><div class="tb" id="a1"></div><div class="tb" id="a2"></div></section><section id="dp"><div class="ttl">Departures</div><div class="tb" id="d1"></div><div class="tb" id="d2"></div></section></main>
+<div class="off">No VATSIM data. Trying again...</div>
+<script src="apts.js"></script><script src="lib.js"></script><script src="mgr.js"></script>
+<script>{
+function draw(R) {
+  document.body.dataset.v = view; const bad = clash(R), S = x => x.ssr ? cell(x.ssr, uq(x, 'ssr', x.ssr)) : '', ST = x => bad(x.std) ? { t: x.std, c: 'a', h: 'Stand used by more than one flight' } : cell(x.std, uq(x, 'std', x.std)), t = v => v ? hm(v) : '';
+  const A = [['C/S', 15, 1], ['ETA', 11, 1], ['RWY', 10], ['STD', 10], ['SSR', 11], ['ADEP', 11]];
+  tbl($('#a1'), A, seen_(R.arr).map(x => { const u = x.air && uq(x, 'eta', x.eta, 3 * MIN); return { s: x.cs, c: [x.cs, cell((x.air ? '*' : '') + hm(x.eta), u), x.rwy, ST(x), x.ssr, x.adep] }; }));
+  tbl($('#a2'), A.map(c => c[0] === 'ETA' ? ['ATA', 11, 1] : c), R.landed.map(x => ({ s: x.cs, c: [x.cs, t(x.ata), x.rwy, x.std, x.ssr, x.adep] })));
+  tbl($('#d1'), [['C/S', 13, 1], ['STD', 8], ['RWY', 7], ['ADES', 8.6], ['SID', 12], ['SSR', 8.4], ['MSG', 7.6], ['E/CTOT', 9.6, 1], ['REA', 7.6], ['RFL', 7], ['EOBT', 8], ['TOBT', 8], ['TSAT', 8.4], ['STUP', 8], ['TTOT', 8.4, 1]], seen_(R.dep).map(x => ({ s: x.cs, c: [x.cs, ST(x), x.rwy, x.ades, sidOf(x.cs, x.f), S(x), x.ctot ? 'SAM' : '', toT(x), x.ctot ? { t: 'REA', c: x.u.rea ? 'b' : 'bt', d: 'rea|' + x.cs } : '', x.rfl, t(x.eobt), { t: t(x.tobt || x.eobt), d: 'tobt|' + x.cs, h: 'Click: TOBT = now' }, t(x.tsat), { t: x.stup ? hm(x.stup) : 'STUP', c: 'bt', d: 'stup|' + x.cs, h: 'Click: start-up now' }, x.stup || x.tobt || x.ctot ? cell(hm(x.ttot), uq(x, 'ttot', x.ttot, 2 * MIN)) : hm(x.ttot)] })));
+  tbl($('#d2'), [['C/S', 13, 1], ['STD', 8], ['RWY', 7], ['ADES', 8.6], ['SID', 12], ['SSR', 8.4], ['MSG', 7.6], ['E/CTOT', 9.6], ['RFL', 7], ['EOBT', 8], ['TOBT', 8], ['TSAT', 8], ['STUP', 8], ['ATD', 8.4, 1]], R.gone.map(x => ({ s: x.cs, c: [x.cs, x.std, x.rwy, x.ades, sidOf(x.cs, x.f), x.ssr, '', toT(x), x.rfl, t(x.eobt), t(x.tobt || x.eobt), t(x.tsat), t(x.stup), { t: (x.est ? '*' : '') + hm(x.atd), h: x.est ? 'Estimated' : '' }] })));
+}
+document.addEventListener('click', e => { const d = e.target.closest('[data-d]'); if (!d) return; const [k, cs] = d.dataset.d.split('|'), x = flights(apt).dep.find(x => x.cs === cs); if (x) mark(x, k, (k === 'stup' ? x.u.stup : x.u[k]) ? 0 : now()); });
+$$('.ttl').forEach(t => { t.title = 'Click: show / hide flights not connected yet'; t.style.cursor = 'pointer'; t.onclick = setPre; });
+boot(draw, 1500);
+}</script><script>WIN(1500, 850);</script></body></html>
