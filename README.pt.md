@@ -4,7 +4,14 @@ As listas CDM de chegadas e partidas.
 
 [English](README.md) · **Português** · [Descarregar](download) · [Manual em PDF](manual/Arrivals-Departures-Manual-PT.pdf)
 
-![Arrivals Departures](images/arrivals-departures.png)
+![Arrivals Departures](images/cover.png)
+
+## Instalar e usar, em resumo
+
+1. Descarrega [`Arrivals-Departures.exe`](download/Arrivals-Departures.exe?raw=true) e abre-o. Não precisa de instalação.
+2. Para ele seguir o aeroporto em que estás ligado, copia [`Arrivals-Departures.dll`](download/Arrivals-Departures.dll?raw=true) para a pasta **Plugins** da tua vACC e liga-o em **OTHER SET** > **Plug-ins...** > **Load**.
+
+## Introdução
 
 ### O que é
 
