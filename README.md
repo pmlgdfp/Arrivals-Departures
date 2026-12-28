@@ -8,8 +8,11 @@ The CDM lists of arrivals and departures.
 
 ## Install and use, in short
 
-1. Download [`Arrivals-Departures.exe`](download/Arrivals-Departures.exe?raw=true) and open it. It does not need installation.
-2. To make it follow the airport where you are connected, copy [`Arrivals-Departures.dll`](download/Arrivals-Departures.dll?raw=true) to the **Plugins** folder of your vACC and load it in **OTHER SET** > **Plug-ins...** > **Load**.
+1. Download [`Arrivals-Departures-Quick.exe`](download/Arrivals-Departures-Quick.exe?raw=true), close EuroScope and double-click it. It installs everything by itself.
+2. The program opens and stays on the desktop. It follows by itself the airport where you are connected in EuroScope.
+3. Without installing: download only [`Arrivals-Departures.exe`](download/Arrivals-Departures.exe?raw=true) and open it.
+
+There is also the normal installer, the `.zip` and the single files: see [Installation](#installation).
 
 ## Introduction
 
@@ -34,21 +37,30 @@ Everything is on the project page, in the folder [`download`](download). Choose 
 
 | File | What it is for |
 |---|---|
-| [`Arrivals-Departures-Setup.exe`](download/Arrivals-Departures-Setup.exe?raw=true) | Installer. This is the easiest way. |
+| [`Arrivals-Departures-Quick.exe`](download/Arrivals-Departures-Quick.exe?raw=true) | Quick. Double-click it and it is done: it finds EuroScope, installs the tool and switches it on. Double-click it again to take it out. |
+| [`Arrivals-Departures-Setup.exe`](download/Arrivals-Departures-Setup.exe?raw=true) | Normal. Installer where you choose the folder. |
 | [`Arrivals-Departures.zip`](download/Arrivals-Departures.zip?raw=true) | Everything in a folder, with this manual and the licences. |
 | [`Arrivals-Departures.exe`](download/Arrivals-Departures.exe?raw=true) | The program. It opens in an Edge or Chrome window. |
 | [`Arrivals-Departures.html`](download/Arrivals-Departures.html?raw=true) | The same page, to open in the browser. |
 | [`Arrivals-Departures.dll`](download/Arrivals-Departures.dll?raw=true) | Small plug-in that tells at which airport you are. |
 
-### Step by step
+### The quick way
+
+1. Close EuroScope.
+2. Double-click **Arrivals-Departures-Quick.exe** and accept the permission request of Windows. If Windows says “Windows protected your PC”, click **More info** and then **Run anyway**: the program does not have a paid signature.
+3. When it says **Done**, the program opens. It stays on the desktop and in the Start menu, and follows the airport where you are connected in EuroScope.
+
+> [!TIP]
+> To take it out, open **Arrivals-Departures-Quick.exe** again and answer **Yes**. If the vACC sends a new package and the tool no longer appears, open it too: it switches the tool on again.
+
+### The normal way and by hand
 
 1. Open **Arrivals-Departures-Setup.exe** and press **Install**, or download only **Arrivals-Departures.exe** to wherever you want.
-2. If Windows says “Windows protected your PC”, click **More info** and then **Run anyway**: the program does not have a paid signature.
-3. To make it follow your airport, copy **Arrivals-Departures.dll** to the **Plugins** folder of your vACC and load it in **OTHER SET** > **Plug-ins...** > **Load**.
+2. To make it follow your airport, copy **Arrivals-Departures.dll** to the **Plugins** folder of your vACC and load it in **OTHER SET** > **Plug-ins...** > **Load**.
 
 ### Removing
 
-Delete the folder of the program, or use **Uninstall** in the Windows apps. It does not touch the EuroScope files.
+Open **Arrivals-Departures-Quick.exe** again and answer **Yes**, or use **Uninstall** in the Windows apps.
 
 ## The window
 
@@ -83,6 +95,8 @@ If none of this helps, open an **Issue** on the project page (https://github.com
 ## Source code
 
 The program is in [`src`](src) (`python3 build.py` makes the `.exe` and the `.html`, with `pip install ziglang`) and the small plug-in in [`plugin`](plugin).
+
+The installers are in [`installer`](installer) (NSIS). [`plugon.cpp`](installer/plugon.cpp) is what switches the plug-ins on in the EuroScope profiles.
 
 ## Licence
 
