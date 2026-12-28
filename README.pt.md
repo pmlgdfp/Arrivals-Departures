@@ -2,15 +2,17 @@
 
 As listas CDM de chegadas e partidas.
 
-[English](README.md) · **Português** · [Descarregar](download) · [Manual em PDF](manual/Arrivals-Departures-Manual-PT.pdf)
+[English](README.md) · **Português** · [Descarregar](https://github.com/pmlgdfp/Arrivals-Departures/releases/latest) · [Manual em PDF](manual/Arrivals-Departures-Manual-PT.pdf)
+
+![Downloads](https://img.shields.io/github/downloads/pmlgdfp/Arrivals-Departures/total?label=downloads)
 
 ![Arrivals Departures](images/cover.png)
 
 ## Instalar e usar, em resumo
 
-1. Descarrega [`Arrivals-Departures-Quick.exe`](download/Arrivals-Departures-Quick.exe?raw=true), fecha o EuroScope e dá-lhe dois cliques. Ele instala tudo sozinho.
+1. Descarrega [`Arrivals-Departures-Quick.exe`](https://github.com/pmlgdfp/Arrivals-Departures/releases/latest/download/Arrivals-Departures-Quick.exe), fecha o EuroScope e dá-lhe dois cliques. Ele instala tudo sozinho.
 2. O programa abre e fica no ambiente de trabalho. Segue sozinho o aeroporto em que estás ligado no EuroScope.
-3. Sem instalar nada: descarrega só o [`Arrivals-Departures.exe`](download/Arrivals-Departures.exe?raw=true) e abre-o.
+3. Sem instalar nada: descarrega só o [`Arrivals-Departures.exe`](https://github.com/pmlgdfp/Arrivals-Departures/releases/latest/download/Arrivals-Departures.exe) e abre-o.
 
 Também há o instalador normal, o `.zip` e os ficheiros soltos: está tudo em [Instalar](#instalar).
 
@@ -33,16 +35,16 @@ O **Arrivals Departures** mostra as chegadas e as partidas do aeroporto em duas 
 
 ### O que há para descarregar
 
-Está tudo na página do projeto, na pasta [`download`](download). Escolhe **um** destes ficheiros:
+Está tudo na página do projeto, nos [Releases](https://github.com/pmlgdfp/Arrivals-Departures/releases/latest). Escolhe **um** destes ficheiros:
 
 | Ficheiro | Para que serve |
 |---|---|
-| [`Arrivals-Departures-Quick.exe`](download/Arrivals-Departures-Quick.exe?raw=true) | Rápido. Dois cliques e fica pronto: encontra o EuroScope, instala e liga. Com mais dois cliques, tira. |
-| [`Arrivals-Departures-Setup.exe`](download/Arrivals-Departures-Setup.exe?raw=true) | Normal. Instalador em que escolhes a pasta. |
-| [`Arrivals-Departures.zip`](download/Arrivals-Departures.zip?raw=true) | Tudo numa pasta, com este manual e as licenças. |
-| [`Arrivals-Departures.exe`](download/Arrivals-Departures.exe?raw=true) | O programa. Abre numa janela do Edge ou do Chrome. |
-| [`Arrivals-Departures.html`](download/Arrivals-Departures.html?raw=true) | A mesma página, para abrir no browser. |
-| [`Arrivals-Departures.dll`](download/Arrivals-Departures.dll?raw=true) | Plugin pequeno que diz em que aeroporto estás. |
+| [`Arrivals-Departures-Quick.exe`](https://github.com/pmlgdfp/Arrivals-Departures/releases/latest/download/Arrivals-Departures-Quick.exe) | Rápido. Dois cliques e fica pronto: encontra o EuroScope, instala e liga. Com mais dois cliques, tira. |
+| [`Arrivals-Departures-Setup.exe`](https://github.com/pmlgdfp/Arrivals-Departures/releases/latest/download/Arrivals-Departures-Setup.exe) | Normal. Instalador em que escolhes a pasta. |
+| [`Arrivals-Departures.zip`](https://github.com/pmlgdfp/Arrivals-Departures/releases/latest/download/Arrivals-Departures.zip) | Tudo numa pasta, com este manual e as licenças. |
+| [`Arrivals-Departures.exe`](https://github.com/pmlgdfp/Arrivals-Departures/releases/latest/download/Arrivals-Departures.exe) | O programa. Abre numa janela do Edge ou do Chrome. |
+| [`Arrivals-Departures.html`](https://github.com/pmlgdfp/Arrivals-Departures/releases/latest/download/Arrivals-Departures.html) | A mesma página, para abrir no browser. |
+| [`Arrivals-Departures.dll`](https://github.com/pmlgdfp/Arrivals-Departures/releases/latest/download/Arrivals-Departures.dll) | Plugin pequeno que diz em que aeroporto estás. |
 
 ### Rápido
 
